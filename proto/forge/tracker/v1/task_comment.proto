@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+import "forge/tracker/v1/task_details.proto";
+
+message AddCommentRequest {
+  string task_id = 1;
+  string body_markdown = 2;
+  CommentVisibility visibility = 3;
+  repeated string mentioned_member_ids = 4;
+  string request_id = 5;
+}
+
+message AddCommentResponse {
+  Comment comment = 1;
+}
+

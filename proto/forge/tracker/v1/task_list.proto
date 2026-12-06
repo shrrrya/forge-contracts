@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+import "forge/tracker/v1/task.proto";
+
+message TaskSummary {
+  string task_id = 1;
+  string task_key = 2;
+  string title = 3;
+  string project_id = 4;
+  TaskStatus status = 5;
+  TaskPriority priority = 6;
+  TaskType type = 7;
+  optional string assignee_member_id = 8;
+  repeated string label_ids = 9;
+  optional string due_date = 10;
+}
+
+message ListTasksRequest {
+  optional string project_id = 1;
+  repeated TaskStatus states = 2;
+  repeated TaskPriority priorities = 3;
+  optional string assignee_member_id = 4;
+  repeated string label_ids = 5;
+  optional string due_from = 6;
+  optional string due_to = 7;
+  optional uint32 page_size = 8;
+  string page_token = 9;
+}
+
+message ListTasksResponse {
+  repeated TaskSummary tasks = 1;
+  string next_page_token = 2;
+}
+

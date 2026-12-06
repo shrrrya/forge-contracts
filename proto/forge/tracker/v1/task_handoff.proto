@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+import "forge/tracker/v1/task.proto";
+import "forge/tracker/v1/task_details.proto";
+
+message HandoffTaskRequest {
+  string task_id = 1;
+  string assignee_member_id = 2;
+  string note = 3;
+  optional uint64 expected_version = 4;
+  string request_id = 5;
+}
+
+message HandoffTaskResponse {
+  Task task = 1;
+  Handoff handoff = 2;
+}
+

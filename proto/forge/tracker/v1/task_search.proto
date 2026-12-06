@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+
+enum SearchResourceType {
+  SEARCH_RESOURCE_TYPE_UNSPECIFIED = 0;
+  SEARCH_RESOURCE_TYPE_TASK = 1;
+  SEARCH_RESOURCE_TYPE_PROJECT = 2;
+}
+
+message SearchRequest {
+  string query = 1;
+  optional string project_id = 2;
+  repeated SearchResourceType resource_types = 3;
+  optional uint32 page_size = 4;
+  string page_token = 5;
+}
+
+message SearchResult {
+  SearchResourceType resource_type = 1;
+  string resource_id = 2;
+  string title = 3;
+  optional string task_key = 4;
+  string snippet = 5;
+  string project_id = 6;
+}
+
+message SearchResponse {
+  repeated SearchResult results = 1;
+  string next_page_token = 2;
+}
+

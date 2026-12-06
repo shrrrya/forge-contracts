@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package forge.identity.v1;
+
+message Member {
+  string member_id = 1;
+  string display_name= 2;
+  string avatar_url= 3;
+  bool active= 4;
+  uint64 member_version= 5;
+}
+
+message GetMemberRequest {
+    string member_id = 1;
+}
+
+message GetMemberResponse {
+    Member member = 1;
+}
+
+service IdentityService {
+  rpc GetMember(GetMemberRequest) returns (GetMemberResponse);
+}

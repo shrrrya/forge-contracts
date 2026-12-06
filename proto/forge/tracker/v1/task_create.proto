@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+import "forge/tracker/v1/task.proto";
+
+message CreateTaskRequest {
+  string project_id = 1;
+  string title = 2;
+  string description = 3;
+  string acceptance_criteria = 4;
+  TaskPriority priority = 5;
+  TaskType type = 6;
+  optional string milestone_id = 7;
+  repeated string label_ids = 8;
+  optional string due_date = 9;
+  optional double estimated_hours = 10;
+  string request_id = 11;
+}
+
+message CreateTaskResponse {
+  Task task = 1;
+}
+

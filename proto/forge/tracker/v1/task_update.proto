@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+import "forge/tracker/v1/task.proto";
+import "google/protobuf/field_mask.proto";
+
+message TaskChanges {
+  optional string title = 1;
+  optional string description = 2;
+  optional string acceptance_criteria = 3;
+  optional TaskStatus status = 4;
+  optional TaskPriority priority = 5;
+  optional TaskType type = 6;
+  optional string reviewer_member_id = 7;
+  optional string milestone_id = 8;
+  repeated string label_ids = 9;
+  optional string due_date = 10;
+  optional double estimated_hours = 11;
+}
+
+message UpdateTaskRequest {
+  string task_id = 1;
+  TaskChanges changes = 2;
+  google.protobuf.FieldMask update_mask = 3;
+  optional uint64 expected_version = 4;
+  string request_id = 5;
+}
+
+message UpdateTaskResponse {
+  Task task = 1;
+}
+

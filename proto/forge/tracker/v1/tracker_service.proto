@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+import "forge/tracker/v1/task_details.proto";
+import "forge/tracker/v1/task_list.proto";
+import "forge/tracker/v1/task_create.proto";
+import "forge/tracker/v1/task_handoff.proto";
+import "forge/tracker/v1/task_update.proto";
+import "forge/tracker/v1/task_comment.proto";
+import "forge/tracker/v1/project.proto";
+import "forge/tracker/v1/task_search.proto";
+import "forge/tracker/v1/task_review.proto";
+
+service TrackerService {
+  rpc GetTask(GetTaskRequest) returns (GetTaskResponse);
+  rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);
+  rpc CreateTask(CreateTaskRequest) returns (CreateTaskResponse);
+  rpc HandoffTask(HandoffTaskRequest) returns (HandoffTaskResponse);
+  rpc UpdateTask(UpdateTaskRequest) returns (UpdateTaskResponse);
+  rpc AddComment(AddCommentRequest) returns (AddCommentResponse);
+  rpc GetProject(GetProjectRequest) returns (GetProjectResponse);
+  rpc ListProjects(ListProjectsRequest) returns (ListProjectsResponse);
+  rpc ListProjectMembers(ListProjectMembersRequest) returns (ListProjectMembersResponse);
+  rpc Search(SearchRequest) returns (SearchResponse);
+  rpc SubmitTaskForReview(SubmitTaskForReviewRequest) returns (SubmitTaskForReviewResponse);
+  rpc ApproveTask(ApproveTaskRequest) returns (ApproveTaskResponse);
+  rpc RecordPullRequestLink(RecordPullRequestLinkRequest) returns (RecordPullRequestLinkResponse);
+  rpc RecordReviewResult(RecordReviewResultRequest) returns (RecordReviewResultResponse);
+}

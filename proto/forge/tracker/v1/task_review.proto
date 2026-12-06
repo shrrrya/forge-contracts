@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+import "forge/tracker/v1/task.proto";
+import "forge/tracker/v1/task_details.proto";
+
+enum ReviewTriggerStatus {
+  REVIEW_TRIGGER_STATUS_UNSPECIFIED = 0;
+  REVIEW_TRIGGER_STATUS_QUEUED = 1;
+  REVIEW_TRIGGER_STATUS_TRIGGERED = 2;
+  REVIEW_TRIGGER_STATUS_FAILED = 3;
+}
+
+message SubmitTaskForReviewRequest {
+  string task_id = 1;
+  optional uint64 expected_version = 2;
+  string request_id = 3;
+}
+
+message SubmitTaskForReviewResponse {
+  Task task = 1;
+  string submission_id = 2;
+  ReviewTriggerStatus trigger_status = 3;
+}
+
+message ApproveTaskRequest {
+  string task_id = 1;
+  optional uint64 expected_version = 2;
+  optional string note = 3;
+  string request_id = 4;
+}
+
+message ApproveTaskResponse {
+  Task task = 1;
+  ReviewResult approval = 2;
+}
+
+message RecordPullRequestLinkRequest {
+  string task_key = 1;
+  string github_repo = 2;
+  uint64 pr_number = 3;
+  string url = 4;
+  string head_sha = 5;
+  PullRequestState state = 6;
+  string github_delivery_id = 7;
+}
+
+message RecordPullRequestLinkResponse {
+  PullRequestLink pull_request = 1;
+}
+
+message RecordReviewResultRequest {
+  string pull_request_id = 1;
+  string head_sha = 2;
+  ReviewKind kind = 3;
+  ReviewStatus status = 4;
+  string external_result_id = 5;
+  string summary = 6;
+  string url = 7;
+  string github_delivery_id = 8;
+}
+
+message RecordReviewResultResponse {
+  ReviewResult result = 1;
+}
+

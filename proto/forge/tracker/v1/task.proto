@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+import "google/protobuf/timestamp.proto";
+
+enum TaskStatus {
+  TASK_STATUS_UNSPECIFIED = 0;
+  TASK_STATUS_BACKLOG = 1;
+  TASK_STATUS_TODO = 2;
+  TASK_STATUS_IN_PROGRESS = 3;
+  TASK_STATUS_IN_REVIEW = 4;
+  TASK_STATUS_BLOCKED = 5;
+  TASK_STATUS_DONE = 6;
+  TASK_STATUS_CANCELLED = 7;
+}
+
+enum TaskPriority {
+  TASK_PRIORITY_UNSPECIFIED = 0;
+  TASK_PRIORITY_URGENT = 1;
+  TASK_PRIORITY_HIGH = 2;
+  TASK_PRIORITY_MEDIUM = 3;
+  TASK_PRIORITY_LOW = 4;
+}
+
+enum TaskType {
+  TASK_TYPE_UNSPECIFIED = 0;
+  TASK_TYPE_FEATURE = 1;
+  TASK_TYPE_BUG = 2;
+  TASK_TYPE_CHORE = 3;
+  TASK_TYPE_DOCS = 4;
+}
+
+message Task {
+  string task_id = 1;
+  string project_id = 2;
+  uint64 task_number = 3;
+  string task_key = 4;
+
+  string title = 5;
+  string description = 6;
+  string acceptance_criteria = 7;
+
+  TaskStatus status = 8;
+  TaskPriority priority = 9;
+  TaskType type = 10;
+
+  optional string assignee_member_id = 11;
+  optional string reviewer_member_id = 12;
+  optional string milestone_id = 13;
+
+  repeated string label_ids = 14;
+  optional string due_date = 15;
+  optional double estimated_hours = 16;
+
+  string created_by_member_id = 17;
+  google.protobuf.Timestamp created_at = 18;
+  google.protobuf.Timestamp updated_at = 19;
+
+  uint64 task_version = 20;
+}

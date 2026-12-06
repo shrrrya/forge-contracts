@@ -1,0 +1,122 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+import "forge/tracker/v1/task.proto";
+import "google/protobuf/timestamp.proto";
+
+enum CommentVisibility {
+  COMMENT_VISIBILITY_UNSPECIFIED = 0;
+  COMMENT_VISIBILITY_PUBLIC = 1;
+  COMMENT_VISIBILITY_INTERNAL = 2;
+}
+
+message ChecklistItem {
+  string item_id = 1;
+  string task_id = 2;
+  string description = 3;
+  bool checked = 4;
+  uint32 position = 5;
+  uint64 item_version = 6;
+}
+
+message TaskDependency {
+  string waiting_task_id = 1;
+  string blocking_task_id = 2;
+}
+
+message Comment {
+  string comment_id = 1;
+  string task_id = 2;
+  string author_member_id = 3;
+  string body_markdown = 4;
+  CommentVisibility visibility = 5;
+  repeated string mentioned_member_ids = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message Handoff {
+  string handoff_id = 1;
+  string task_id = 2;
+  string assigned_by_member_id = 3;
+  string assigned_to_member_id = 4;
+  optional string previous_assignee_member_id = 5;
+  string note = 6;
+  google.protobuf.Timestamp created_at = 7;
+}
+
+message ActivityEntry {
+  string activity_id = 1;
+  string task_id = 2;
+  optional string actor_member_id = 3;
+  string event_type = 4;
+  string summary = 5;
+  optional string link_url = 6;
+  string correlation_id = 7;
+  google.protobuf.Timestamp created_at = 8;
+}
+
+enum PullRequestState {
+  PULL_REQUEST_STATE_UNSPECIFIED = 0;
+  PULL_REQUEST_STATE_DRAFT = 1;
+  PULL_REQUEST_STATE_OPEN = 2;
+  PULL_REQUEST_STATE_CLOSED = 3;
+  PULL_REQUEST_STATE_MERGED = 4;
+}
+
+message PullRequestLink {
+  string pull_request_id = 1;
+  string task_id = 2;
+  string github_repo = 3;
+  uint64 pr_number = 4;
+  string url = 5;
+  string head_sha = 6;
+  PullRequestState state = 7;
+}
+
+enum ReviewKind {
+  REVIEW_KIND_UNSPECIFIED = 0;
+  REVIEW_KIND_CI = 1;
+  REVIEW_KIND_CLAUDE = 2;
+  REVIEW_KIND_HUMAN = 3;
+}
+
+enum ReviewStatus {
+  REVIEW_STATUS_UNSPECIFIED = 0;
+  REVIEW_STATUS_PENDING = 1;
+  REVIEW_STATUS_RUNNING = 2;
+  REVIEW_STATUS_PASSED = 3;
+  REVIEW_STATUS_FAILED = 4;
+  REVIEW_STATUS_COMPLETED = 5;
+  REVIEW_STATUS_APPROVED = 6;
+  REVIEW_STATUS_CHANGES_REQUESTED = 7;
+}
+
+message ReviewResult {
+  string result_id = 1;
+  string pull_request_id = 2;
+  string head_sha = 3;
+  ReviewKind kind = 4;
+  ReviewStatus status = 5;
+  string summary = 6;
+  optional string url = 7;
+  optional string reviewer_member_id = 8;
+  google.protobuf.Timestamp created_at = 9;
+}
+
+message GetTaskRequest {
+  string task_id = 1;
+}
+
+message GetTaskResponse {
+  Task task = 1;
+  repeated ChecklistItem checklist_items = 2;
+  repeated TaskDependency dependencies = 3;
+  repeated Comment comments = 4;
+  repeated Handoff handoffs = 5;
+  repeated ActivityEntry activity = 6;
+  repeated PullRequestLink pull_requests = 7;
+  repeated ReviewResult review_results = 8;
+}
+

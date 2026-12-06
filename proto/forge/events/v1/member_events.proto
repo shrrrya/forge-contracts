@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package forge.events.v1;
+
+import "forge/identity/v1/member.proto";
+import "google/protobuf/timestamp.proto";
+
+message EventMetadata {
+  string event_id = 1;
+  string event_type = 2;
+  uint32 schema_version = 3;
+  google.protobuf.Timestamp occurred_at = 4;
+  string producer = 5;
+  string correlation_id = 6;
+  optional string actor_member_id = 7;
+  string aggregate_id = 8;
+  uint64 aggregate_version = 9;
+}
+
+message MemberCreatedPayload {
+  forge.identity.v1.Member member = 1;
+}
+
+message MemberUpdatedPayload {
+  forge.identity.v1.Member member = 1;
+}
+
+message MemberDeactivatedPayload {
+  forge.identity.v1.Member member = 1;
+  google.protobuf.Timestamp deactivated_at = 2;
+}
+
+message MemberEvent {
+  EventMetadata metadata = 1;
+
+  oneof payload {
+    MemberCreatedPayload created = 2;
+    MemberUpdatedPayload updated = 3;
+    MemberDeactivatedPayload deactivated = 4;
+  }
+}
