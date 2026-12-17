@@ -534,7 +534,7 @@ Each operation uses the errors relevant to it
   - Move the task to In Review and record activity.
   - Publish task.submitted_for_review.
   - The integration handler uses the GitHub App to mark the PR ready.
-  - GitHub Actions runs CI and the Claude review.
+  - GitHub Actions runs CI and the AI review.
 - Failure handling:
   - An external GitHub failure is recorded and retried.
   - Do not report the GitHub operation as successful until confirmed.
@@ -563,11 +563,11 @@ Each operation uses the errors relevant to it
 
 ## TrackerService.RecordReviewResult
 
-- Purpose: Record CI outcomes and Claude review findings from GitHub.
+- Purpose: Record CI outcomes and AI review findings from GitHub.
 - Called by: The trusted GitHub webhook/integration handler.
 - Request:
   - Linked PR identifier and head_sha.
-  - Result kind: CI or Claude review.
+  - Result kind: CI or AI review.
   - GitHub run/review identifier, status, summary and URL.
   - GitHub delivery identifier.
 - Response: Stored result.
@@ -594,7 +594,7 @@ Each operation uses the errors relevant to it
   - Bots cannot approve.
   - Task must be In Review.
   - Required CI checks for the latest linked PR commit must have passed.
-  - The Claude review for that commit must be available.
+  - The AI review for that commit must be available.
   - The human makes the final decision.
 - Side effects:
   - Set status to Done.

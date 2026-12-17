@@ -257,7 +257,7 @@ through their contracts.
   - Acceptance criteria.
   - Checklist and dependencies.
   - Linked PR metadata and URL.
-  - Existing CI results and Claude review findings.
+  - Existing CI results and AI review findings.
   - Comments and activity the caller is permitted to read.
 - Backend: TrackerService.GetTask.
 - Output:

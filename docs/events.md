@@ -294,9 +294,9 @@ aggregate_version describes the version of the changed entity
 - Rules:
   - Handle a PR that is already ready without assuming another
     ready-for-review event will be emitted.
-  - CI and Claude review execute in GitHub Actions.
-  - Claude reviews the diff against Forge's acceptance criteria.
-  - Claude cannot approve or merge.
+  - CI and AI review execute in GitHub Actions.
+  - AI reviews the diff against Forge's acceptance criteria.
+  - The AI reviewer cannot approve or merge.
 
 ### task.pull_request_linked
 
@@ -331,7 +331,7 @@ aggregate_version describes the version of the changed entity
   - project_id
   - pull_request_id
   - head_sha
-  - kind: CI or Claude review
+  - kind: CI or AI review
   - status
   - url
 - Consumer behavior:

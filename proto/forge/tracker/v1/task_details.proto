@@ -78,7 +78,7 @@ message PullRequestLink {
 enum ReviewKind {
   REVIEW_KIND_UNSPECIFIED = 0;
   REVIEW_KIND_CI = 1;
-  REVIEW_KIND_CLAUDE = 2;
+  REVIEW_KIND_AI_REVIEW = 2;
   REVIEW_KIND_HUMAN = 3;
 }
 
