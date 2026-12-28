@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package forge.identity.v1;
+
+// Management methods derive the owner from the authenticated human session.
+// Never expose these methods on an unencrypted transport.
+service PersonalAccessTokenService {
+  rpc CreatePersonalAccessToken(CreatePersonalAccessTokenRequest) returns (CreatePersonalAccessTokenResponse);
+  rpc ListPersonalAccessTokens(ListPersonalAccessTokensRequest) returns (ListPersonalAccessTokensResponse);
+  rpc RevokePersonalAccessToken(RevokePersonalAccessTokenRequest) returns (RevokePersonalAccessTokenResponse);
+  rpc ValidatePersonalAccessToken(ValidatePersonalAccessTokenRequest) returns (ValidatePersonalAccessTokenResponse);
+}
+
+message PersonalAccessTokenMetadata {
+  string token_id = 1;
+  string name = 2;
+  repeated string scopes = 3;
+  int64 expires_at_unix = 4;
+  bool revoked = 5;
+}
+
+message CreatePersonalAccessTokenRequest {
+  string name = 1;
+  repeated string scopes = 2;
+  int64 expires_at_unix = 3;
+  string request_id = 4;
+}
+
+message CreatePersonalAccessTokenResponse {
+  PersonalAccessTokenMetadata metadata = 1;
+  // Only the original creation response includes this secret.
+  string token = 2;
+}
+
+message ListPersonalAccessTokensRequest {
+  optional uint32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListPersonalAccessTokensResponse {
+  repeated PersonalAccessTokenMetadata tokens = 1;
+  string next_page_token = 2;
+}
+
+message RevokePersonalAccessTokenRequest {
+  string token_id = 1;
+  string request_id = 2;
+}
+
+message RevokePersonalAccessTokenResponse {
+  bool revoked = 1;
+}
+
+// Internal MCP service only. Do not log the request or response.
+message ValidatePersonalAccessTokenRequest {
+  string token = 1;
+}
+
+message ValidatePersonalAccessTokenResponse {
+  string member_id = 1;
+  repeated string scopes = 2;
+  int64 expires_at_unix = 3;
+  string delegated_access_token = 4;
+}
