@@ -396,13 +396,15 @@ Each operation uses the errors relevant to it
 - Called by: Chat and other authorized internal services
 - Request:
   - project_id
-  - permission being checked
+  - permission being checked (currently PROJECT_PERMISSION_VIEW_PROJECT)
 - Response: allowed and an optional denial reason
 - Authorization:
   - Evaluate the user represented by verified authentication metadata
   - Do not trust an arbitrary user ID supplied in the request body
 - Rules:
+  - Reject blank project IDs and unspecified or unknown permissions with INVALID_ARGUMENT.
   - Tracker evaluates current project memberships
+  - Viewing a project does not grant permission to send messages.
   - The receiving service remains responsible for its own object-level checks
 - Errors: Common errors
 

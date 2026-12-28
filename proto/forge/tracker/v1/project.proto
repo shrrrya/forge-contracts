@@ -70,3 +70,18 @@ message ListProjectMembersResponse {
   string next_page_token = 2;
 }
 
+enum ProjectPermission {
+  PROJECT_PERMISSION_UNSPECIFIED = 0;
+  PROJECT_PERMISSION_VIEW_PROJECT = 1;
+}
+
+// The caller is the subject of the access token in gRPC metadata.
+message CheckProjectPermissionRequest {
+  string project_id = 1;
+  ProjectPermission permission = 2;
+}
+
+message CheckProjectPermissionResponse {
+  bool allowed = 1;
+  optional string denial_reason = 2;
+}

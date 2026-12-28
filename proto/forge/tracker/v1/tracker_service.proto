@@ -19,6 +19,7 @@ service TrackerService {
   rpc HandoffTask(HandoffTaskRequest) returns (HandoffTaskResponse);
   rpc UpdateTask(UpdateTaskRequest) returns (UpdateTaskResponse);
   rpc AddComment(AddCommentRequest) returns (AddCommentResponse);
+  rpc CheckProjectPermission(CheckProjectPermissionRequest) returns (CheckProjectPermissionResponse);
   rpc GetProject(GetProjectRequest) returns (GetProjectResponse);
   rpc ListProjects(ListProjectsRequest) returns (ListProjectsResponse);
   rpc ListProjectMembers(ListProjectMembersRequest) returns (ListProjectMembersResponse);
