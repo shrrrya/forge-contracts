@@ -29,7 +29,31 @@ message LoginResponse {
   Member member = 3;
 }
 
+message RegisterMemberRequest {
+  string email = 1;
+  string password = 2;
+  string display_name = 3;
+  string request_id = 4;
+}
+
+message RegisterMemberResponse {
+  string challenge_id = 1;
+  int64 expires_at_unix = 2;
+}
+
+message VerifyEmailRequest {
+  string challenge_id = 1;
+  string otp = 2;
+  string request_id = 3;
+}
+
+message VerifyEmailResponse {
+  bool verified = 1;
+}
+
 service IdentityService {
+  rpc RegisterMember(RegisterMemberRequest) returns (RegisterMemberResponse);
+  rpc VerifyEmail(VerifyEmailRequest) returns (VerifyEmailResponse);
   rpc Login(LoginRequest) returns (LoginResponse);
   rpc GetMember(GetMemberRequest) returns (GetMemberResponse);
 }
