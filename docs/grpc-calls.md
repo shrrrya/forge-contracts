@@ -730,7 +730,7 @@ Each operation uses the errors relevant to it
 - Errors: Common errors.
 
 
-## IdentityService.CreatePersonalAccessToken
+## PersonalAccessTokenService.CreatePersonalAccessToken
 
 - Purpose: Create a scoped token for mentor/admin MCP access.
 - Called by: API Gateway from the user's settings page.
@@ -746,7 +746,7 @@ Each operation uses the errors relevant to it
 - Errors: Common errors.
 
 
-## IdentityService.ListPersonalAccessTokens
+## PersonalAccessTokenService.ListPersonalAccessTokens
 
 - Purpose: Show the caller's token metadata.
 - Called by: API Gateway.
@@ -756,7 +756,7 @@ Each operation uses the errors relevant to it
 - Errors: Common errors.
 
 
-## IdentityService.RevokePersonalAccessToken
+## PersonalAccessTokenService.RevokePersonalAccessToken
 
 - Purpose: Revoke one of the caller's MCP tokens.
 - Called by: API Gateway.
@@ -766,7 +766,7 @@ Each operation uses the errors relevant to it
 - Errors: Common errors.
 
 
-## IdentityService.ValidatePersonalAccessToken
+## PersonalAccessTokenService.ValidatePersonalAccessToken
 
 - Purpose: Validate a token presented to the MCP server.
 - Called by: AI/MCP service.
