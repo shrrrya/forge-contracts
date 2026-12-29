@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package forge.tracker.v1;
+
+message ChecklistAddition {
+  string description = 1;
+}
+message ChecklistChange {
+  string item_id = 1;
+  uint64 item_version = 2;
+  optional bool checked = 3;
+  optional string description = 4;
+}
+message ChecklistRemoval {
+  string item_id = 1;
+  uint64 item_version = 2;
+}
+message ApplyTaskActionRequest {
+  string task_id = 1;
+  string request_id = 2;
+  uint64 expected_version = 3;
+  oneof action {
+    ChecklistAddition add_item = 4;
+    ChecklistChange update_item = 5;
+    ChecklistRemoval remove_item = 6;
+    string add_blocker_key = 7;
+    string remove_blocker_key = 8;
+  }
+}
+message ApplyTaskActionResponse {
+  string target = 1;
+}
