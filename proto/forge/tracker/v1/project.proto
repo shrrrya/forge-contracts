@@ -85,3 +85,49 @@ message CheckProjectPermissionResponse {
   bool allowed = 1;
   optional string denial_reason = 2;
 }
+
+message ProjectSettings {
+  string name = 1;
+  string description = 2;
+  string lead_member_id = 3;
+  ProjectStatus status = 4;
+  string github_repo_url = 5;
+}
+message ProjectCreation {
+  string key = 1;
+  ProjectSettings settings = 2;
+}
+message MemberRoles {
+  string member_id = 1;
+  repeated ProjectRole roles = 2;
+}
+message Label {
+  string label_id = 1;
+  string name = 2;
+  string colour = 3;
+}
+message Milestone {
+  string milestone_id = 1;
+  string milestone_name = 2;
+  string due_date = 3;
+  uint64 milestone_version = 4;
+}
+message ProjectChangeRequest {
+  string request_id = 1;
+  string project_id = 2;
+  uint64 expected_version = 3;
+  oneof change {
+    ProjectCreation create = 4;
+    ProjectSettings settings = 5;
+    MemberRoles membership = 6;
+    Label label = 7;
+    Milestone milestone = 8;
+  }
+}
+message ProjectChangeResponse {
+  string project_id = 1;
+}
+message ProjectCatalogResponse {
+  repeated Label labels = 1;
+  repeated Milestone milestones = 2;
+}

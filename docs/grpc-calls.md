@@ -895,3 +895,13 @@ Each operation uses the errors relevant to it
   - Record failed runs and failed tool calls as well as successes.
 - Errors: Common errors.
 
+
+## Project management transport
+
+The project operations described above share ChangeProject and GetProjectCatalog
+in v1. The change oneof selects create, full settings replacement, membership
+replacement, label creation or milestone creation/edit. Use the project version
+for settings and membership version for roles (zero for a new member).
+An empty role list removes membership. The lead retains Mentor access.
+Milestone IDs and versions are required together for edits. GetProjectCatalog
+returns both collections in a single authorized snapshot without pagination.
