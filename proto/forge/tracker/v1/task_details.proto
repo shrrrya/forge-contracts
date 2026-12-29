@@ -118,5 +118,6 @@ message GetTaskResponse {
   repeated ActivityEntry activity = 6;
   repeated PullRequestLink pull_requests = 7;
   repeated ReviewResult review_results = 8;
+  repeated TaskDependency blocked_tasks = 9;
 }
 

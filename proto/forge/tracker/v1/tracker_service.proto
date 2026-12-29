@@ -12,7 +12,10 @@ import "forge/tracker/v1/project.proto";
 import "forge/tracker/v1/task_search.proto";
 import "forge/tracker/v1/task_review.proto";
 
+import "forge/tracker/v1/task_action.proto";
+
 service TrackerService {
+  rpc ApplyTaskAction(ApplyTaskActionRequest) returns (ApplyTaskActionResponse);
   rpc GetTask(GetTaskRequest) returns (GetTaskResponse);
   rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);
   rpc CreateTask(CreateTaskRequest) returns (CreateTaskResponse);
