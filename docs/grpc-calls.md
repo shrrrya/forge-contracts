@@ -524,8 +524,8 @@ Each operation uses the errors relevant to it
 
 - Purpose: Move a task into review and initiate the GitHub review workflow.
 - Called by: API Gateway.
-- Request: task_id, expected_version, request_id.
-- Response: Updated task and review-trigger status.
+- Request: task_id, expected_version, request_id, pull_request_id, head_sha.
+- Response: Updated task, submission ID and review-trigger status. RECORDED means Tracker saved the submission only. The current local setup syncs checks separately and does not dispatch GitHub workflows.
 - Authorization: Assigned Developer, project Mentor or Admin.
 - Rules:
   - Task must be In Progress.
@@ -589,7 +589,7 @@ Each operation uses the errors relevant to it
 
 - Purpose: Record human approval and complete a reviewed task.
 - Called by: API Gateway.
-- Request: task_id, expected_version, optional note, request_id.
+- Request: task_id, expected_version, optional note, request_id, pull_request_id, head_sha, confirmation_task_key (must match the task key).
 - Response: Updated task and approval record.
 - Authorization: Human project Mentor or platform Admin.
 - Rules:

@@ -10,12 +10,16 @@ enum ReviewTriggerStatus {
   REVIEW_TRIGGER_STATUS_QUEUED = 1;
   REVIEW_TRIGGER_STATUS_TRIGGERED = 2;
   REVIEW_TRIGGER_STATUS_FAILED = 3;
+  // Submission saved. CI and AI results arrive separately.
+  REVIEW_TRIGGER_STATUS_RECORDED = 4;
 }
 
 message SubmitTaskForReviewRequest {
   string task_id = 1;
   optional uint64 expected_version = 2;
   string request_id = 3;
+  string pull_request_id = 4;
+  string head_sha = 5;
 }
 
 message SubmitTaskForReviewResponse {
@@ -29,6 +33,9 @@ message ApproveTaskRequest {
   optional uint64 expected_version = 2;
   optional string note = 3;
   string request_id = 4;
+  string pull_request_id = 5;
+  string head_sha = 6;
+  string confirmation_task_key = 7;
 }
 
 message ApproveTaskResponse {
