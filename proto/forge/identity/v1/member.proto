@@ -51,7 +51,13 @@ message VerifyEmailResponse {
   bool verified = 1;
 }
 
+message ChannelILoginRequest {
+  string code = 1;
+  string code_verifier = 2;
+}
+
 service IdentityService {
+  rpc LoginWithChannelI(ChannelILoginRequest) returns (LoginResponse);
   rpc RegisterMember(RegisterMemberRequest) returns (RegisterMemberResponse);
   rpc VerifyEmail(VerifyEmailRequest) returns (VerifyEmailResponse);
   rpc Login(LoginRequest) returns (LoginResponse);
