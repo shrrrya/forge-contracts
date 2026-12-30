@@ -15,6 +15,8 @@ message TaskSummary {
   optional string assignee_member_id = 8;
   repeated string label_ids = 9;
   optional string due_date = 10;
+  // True only for a current mentor with an unresolved deactivation notice.
+  bool needs_reassignment = 11;
 }
 
 message ListTasksRequest {
